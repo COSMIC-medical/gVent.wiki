@@ -15,8 +15,8 @@
 # Table of Contents
 ii. Document History
 1.	[Introduction](#introduction)	
-- 1.1	[Purpose and scope]()
-- 1.2	[Document Structure]()
+- 1.1	Purpose and scope
+- 1.2	Document Structure
 - 1.3	Referenced Documents	
 2.	System Identification	
 - 2.1	System Overview	
@@ -25,7 +25,7 @@ ii. Document History
 4.	[Ventilation](#Ventilation)
 5.	[Performance](#Performance)
 6.	[Alarm](#Alarm)
-7.	[Major Failure Response]()
+7.	Major Failure Response
 8.	[Reliability](#Reliability)	
 9.	[Glossary](#Glossary)
 
@@ -51,15 +51,18 @@ Section 2 of this document gives an overview of the system, its business motivat
 
 ### Referenced Documents
 The following documents are referenced in this specification:
-[1] UK Medicines & Healthcare products Regulatory Agency, Specification for Rapidly Manufactured Ventilator System (RMVS), 28 April 2020 (RMVS)
+[1] UK Medicines & Healthcare products Regulatory Agency, Specification for Rapidly Manufactured Ventilator System (RMVS), 28 April 2020 [RMVS](https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/879382/RMVS001_v4.pdf)
+[2] A brief for engineers, by a doctor, on hacking a ventilator for surge capacity in Covid19 patients. Vol 1: Ventilator Design Brief. Dr Erich Schulz, MBBS, FANZCA, Brisbane, Australia. [Brief_vol1](https://docs.google.com/document/d/1sdrKYQ0mDOu4bJum6Fx6piRutIJovo7UqFKYHHxUD5A/edit#heading=h.zfqx8qqil1g1)
+[3] Brief, Vol 2: Hardware. Dr Erich Schulz, MBBS, FANZCA, Brisbane, Australia. [Brief_vol2](https://docs.google.com/document/d/1SBT8auegsJCKCVMBHFLWaVo8rKbs0zsJc3dDVAqeADE/edit#heading=h.sx9qnelsso49)
+[4] Brief, Vol 3: Software. Dr Erich Schulz, MBBS, FANZCA, Brisbane, Australia. [Brief_vol3](https://docs.google.com/document/d/1-eV7ClGCTgaqPug7u9ovE_s-U6J5s8Hzc3XAalkEgVE/edit#heading=h.sx9qnelsso49)
 
 # System Identification
-### System Overview
+## System Overview
 The gravity Ventilator (gVent) intends to provide mechanical ventilation to patients. The gravity Ventilator aims to deliver controlled pressure ventilation to patients, which appears to be the most useful ventilatory mode with COVID ARDS patients, as high pressures can easily lead to barotrauma.
 
 At minimum, the gVent is specified to operate for a few hours to a full day for patients in extremis as per rapidly manufactured ventilator system (RMVS, gov.uk Medicines and Healthcare Products Regulatory Agency)[1] specifications.  gVent will only rely on access to power and wall ports providing a supply of oxygen and filtered air.
 
-### Regulatory Environment
+## Regulatory Environment
 
 
 # General 
@@ -104,12 +107,12 @@ A requirement about changing adjustable settings during ventilation: could the c
 # Performance
 #### SLS-0080: When a parameter exceeds a set alarm threshold, gVent shall trigger the alarm within 1/10 second.
 #### SLS-0085: gVent shall provide real-time monitoring of parameters related to alarms. Each parameter shall be monitored every 1/10 second.
-#### SLS-0090: gVent shall detect a Start action initiated by the clinician within 1/10 second and start the actual ventilation process within 5/10 second
-#### SLS-0095: gVent shall detect a Stop action initiated by the clinician within 1/10 second
+#### SLS-0090: gVent shall detect a Start action initiated by the clinician within 1/10 second and start the actual ventilation process within 5/10 second.
+#### SLS-0095: gVent shall detect a Stop action initiated by the clinician within 1/10 second.
 #### SLS-0100: In the ‘Triggered’ mode of operation gVent shall detect changing breath cycle every 2/10 second and shall adjust ventilation according to the sensed Respiratory Rate.
 
 # Alarm
-During the ventilation procedure gVent shall sound audible alarms when thresholds are exceeded for a given amount of time for a pre-defined set of alarm parameters. These parameters are described in https://www.notion.so/Alarm-Documents-790364c4ae0842dabbaa4d9f6f67821b#a75de7f03972482d9c61786357f3d80f.
+During the ventilation procedure gVent shall sound audible alarms when thresholds are exceeded for a given amount of time for a pre-defined set of alarm parameters. These parameters are described in a [notion](https://www.notion.so/Alarm-Documents-790364c4ae0842dabbaa4d9f6f67821b#a75de7f03972482d9c61786357f3d80f).
 #### SLS-0120: gVent shall monitor a set of alarm condition based on the following alarm parameters:
 - circuit pressure
 - inspiratory pressure
@@ -142,6 +145,6 @@ Any requirement to add to this section?
 | Inspiratory: Expiratory ratio | I:E | The proportion of each breathing cycle that is spent breathing in compared to breathing out.
 | FiO2 | |  inspired oxygen proportion.[1]
 | Critical Systems Labs | CSL | Critical Systems Labs is a Canadian-owned engineering consultancy with expertise in the management of safety risk and security vulnerabilities associated with complex hardware/software intensive systems. CSL has partnered with COSMIC Medical to assist in the project development, software process, and risk analysis of the gVent design-build. 
-| Centimeters of water | cmH2O | Pressure unit used for ventilation systems. Since 
+| Centimeters of water | cmH2O | Unit of pressure used in clinical settings for ventilation systems.
 
 
