@@ -1,0 +1,132 @@
+# Gravity Ventilator (gVent) – System Level Specification
+
+| Document ID | CSL0133 |
+| :-- | :-- |
+| Status | DRAFT | 
+| Prepared For | COSMIC |
+| Project Name | gVent |
+| Publish Date | 2020-09-28 |
+| Version | 0.5 |
+
+
+# Table of Contents
+Table of Contents	
+Document History	
+1.	[Introduction](#introduction)	
+- 1.1	[Purpose and scope](#purpose)
+- 1.2	[Document Structure](#docstruc)
+- 1.3	Referenced Documents	
+2.	System Identification	
+- 2.1	System Overview	
+- 2.2	Regulatory Environment	
+3.	General	
+4.	Ventilation	
+5.	Performance	
+6.	Alarm	
+7.	Major Failure Response	
+8.	Reliability	
+9.	Glossary	
+
+# Document History
+| Version | Date | Revision Summary |
+| :-- | :-- | :-- |
+| 0.1 | 2020-09-24 | First draft |
+| 0.2 | 2020-09-25 | Addition of Background information |
+| 0.3 | 2020-09-25 | Reformat according to CSL process |
+| 0.4 | 2020-09-28 | Addressed internal comments |
+| 0.5 | 2020-09-28 | Update requirements numbering to remove duplicates |
+
+
+
+# Introduction
+This document is a system level specification of the gravity Ventilator (gVent) at a level of abstraction appropriate for clinicians, including respiratory therapists, anesthesiologists, and intensivists. gVent is a low-cost ventilator which provides a constant inspiratory pressure, hence reducing the risk of barotrauma which is inherent in many low-costs ventilator designs. 
+### Purpose and scope
+This document identifies all the functionalities provided by the gVent. This specification is a placeholder for the system’s requirements described at an appropriate level of abstraction that allows them to be understood by clinicians. The purpose of these functional systems requirements is to make sure that all stakeholders have a common understanding of the entire scope.  
+These requirements are expressed at the system level, i.e., the function of the system that will be implemented by the combination of software, hardware, sensors, actuators, other electronics, mechanical and electrical components. Each requirement is a “shall statement”, i.e., a sentence that uses the modal verb “shall” to mark these sentences as a “formal requirement”.  These shall statements are accompanied by additional sentences (inter-woven with the shall statements) and graphics that clarify these shall statements. 
+At this level of abstraction, the requirements can sometimes be intentional, e.g., it is acceptable to use a phrase such as “The system shall provide the user a means of adjusting the desired pressure …” without explicitly describing the details such as whether such adjustments are made using a knob or some other method. Although the level of abstraction for these requirements is “high”, this specification also incorporates whatever is currently known about the need to handle abnormal conditions through alarms or other means, e.g., transition to a safe state.
+
+### Document Structure
+Section 2 of this document gives an overview of the system, its business motivations and its regulatory environment. The next sections provide system requirements according to their scope, e.g., functional, performance.
+
+### Referenced Documents
+The following documents are referenced in this specification:
+[1] UK Medicines & Healthcare products Regulatory Agency, Specification for Rapidly Manufactured Ventilator System (RMVS), 28 April 2020 (RMVS)
+
+
+# System Identification
+### System Overview
+The gravity Ventilator (gVent) intends to provide mechanical ventilation to patients. The gravity Ventilator aims to deliver controlled pressure ventilation to patients, which appears to be the most useful ventilatory mode with COVID ARDS patients, as high pressures can easily lead to barotrauma.
+
+At minimum, the gVent is specified to operate for a few hours to a full day for patients in extremis as per rapidly manufactured ventilator system (RMVS, gov.uk Medicines and Healthcare Products Regulatory Agency) specifications.  gVent will only rely on access to power and wall ports providing a supply of oxygen and filtered air.
+
+### Regulatory Environment
+
+
+# General 
+- [SLS-0001](SLS-0001): gVent shall provide ventilation mechanisms to a patient through a system composed of an inspiratory limb and an expiratory limb.
+- SLS-0005: gVent shall be designed so that the expiratory block can be cleaned and sterilized.
+- SLS-0010: gVent shall accept power from 120V sources and 220V sources.
+- SLS-0015: In a power outage situation, gVent shall: turn on a visual and sound alarm, and transition seamlessly to external battery power. The external battery shall supply power for a minimum of 20 minutes.
+- SLS-0150:  If the battery life is <20 minutes, Gvent shall turn on a visual and sound alarm.
+
+# Ventilation
+This section’s requirements focus primarily on providing ventilation. 
+- SLS-0020: gVent shall allow the clinician to set the FiO2 between [21%, 100%] in 10% increments.
+gVent relies on the supply of oxygen and filtered air commonly available through wall ports in a clinical environment. 
+- SLS-0025: gVent shall achieve ventilation using the filtered air source flow inputs in the range of [0, 40] liters per minutes (L/min)
+Other than valves, gVent does not intend to use mechanical parts to deliver the Pressure Controlled air flow.
+*Note: this is about design, but it is also what makes gVent different from other ventilators. It might be beneficial to include such a requirement.*
+
+Operator adjustable settings include ventilation control parameters such as Respiratory Rate as well as alarm thresholds.
+- SLS-0030: gVent shall provide a visual indication of operator adjustable settings and their corresponding values to the Clinician through an LCD display.
+- SLS-0035: gVent shall provide an interface for the clinician to modify operator adjustable settings.
+- SLS-0040: gVent shall provide a clinician interface to start and stop the ventilation.
+*Note: a requirement may be needed to discuss emergency stop if it is different from normal stop.*
+Mechanical ventilation is generally performed in either a Pressure Control mode or a Volume control mode while many other advanced modes also exist. The Gravity Ventilator will deliver constant pressure ventilation to patients to avoid the risk of high pressures which can lead to barotrauma.
+- SLS-0045: gVent shall deliver air flow to patient in Pressure Controlled mode for an inspiratory pressure range [10,40] centimeters of water (cm H2O)
+*Note: Pressure Controlled mode includes two sub-modes of operations: the ‘timed’ and ‘triggered’ modes.*
+- SLS-0050: gVent shall allow the clinician to select either the ‘timed’ or ‘triggered’ Pressure Controlled modes of operations
+- SLS-0055: In the ‘Timed’ mode of operation, gVent shall deliver pressure-controlled air flow based on the Respiratory Rate, the Inspiratory:Expiratory Ratio and the Inspiratory Pressure set by the clinician.
+This is the situation where the patient is fully unconscious.
+- SLS-0060: In the ‘triggered’ mode of operation, gVent shall detect patient breath initiation and deliver pressure-controlled air flow for a set duration. This is the situation where the patient is semi-conscious. If gVent does not detect a breathing action within the period specified by the Respiratory Rate, gVent shall force the breathing actions.
+*A requirement about plateau pressure limit? Does gVent have a role in monitoring / setting the plateau pressure limit. This needs to be confirmed by medical / clinical SMEs. gVent shall maintain plateau pressure limit to 35cm H2O, with peak pressures strictly less than 2cm H2O above plateau limit. Pressure shall never exceed 40cm H2O*
+Positive End Expiratory Pressure maintains the patient's airway pressure above the atmospheric level by exerting pressure that opposes passive emptying of the lung. This is important for some patient lung medical conditions. This pressure is typically achieved by maintaining a positive pressure flow at the end of exhalation. This pressure is measured in centimeters of water.
+SLS-0065: gVent ventilation modes shall achieve a defined Positive End Expiratory Pressure (PEEP) range between [0, 30] centimeters of water (cm H2O).
+SLS-0070: gVent shall accommodate a Respiratory Rate between [1,60] breath per minute (bpm)
+Inspiratory: Expiratory ratio refers to the ratio of inspiratory time:expiratory time. In normal spontaneous breathing, the expiratory time is about twice as long as the inspiratory time
+SLS-0075: gVent shall accommodate an Inspiratory: Expiratory ratio from 1:1 to 1:5.
+A requirement about changing adjustable settings during ventilation: could the clinician change the mode while the vent is operating? Any restrictions? Does the clinician need to stop the ventilator first to change the mode? Furthermore, can the clinician change any setting during ventilation.
+Performance
+SLS-0080: When a parameter exceeds a set alarm threshold, gVent shall trigger the alarm within 1/10 second.
+SLS-0085: gVent shall provide real-time monitoring of parameters related to alarms. Each parameter shall be monitored every 1/10 second.
+SLS-0090: gVent shall detect a Start action initiated by the clinician within 1/10 second and start the actual ventilation process within 5/10 second
+SLS-0095: gVent shall detect a Stop action initiated by the clinician within 1/10 second
+SLS-0100: In the ‘Triggered’ mode of operation gVent shall detect changing breath cycle every 2/10 second and shall adjust ventilation according to the sensed Respiratory Rate.
+# Alarm
+During the ventilation procedure gVent shall sound audible alarms when thresholds are exceeded for a given amount of time for a pre-defined set of alarm parameters. These parameters are described in https://www.notion.so/Alarm-Documents-790364c4ae0842dabbaa4d9f6f67821b#a75de7f03972482d9c61786357f3d80f.
+#### SLS-0120: gVent shall monitor a set of alarm condition based on the following alarm parameters:
+circuit pressure
+inspiratory pressure
+inspiratory flow
+expiratory flow
+tidal volume
+percentage of CO2 at expiration
+SLS-0125: when an alarm condition is present for a predefined alarm time for this condition, gVent shall turn on a visual and sonore alarm and display the alarm level until the alarm condition is not present anymore.
+The alarm levels are info/notice, alert, warning, alarm, and critical. Each alarm condition is affected to a unique alarm level.
+SLS-0130:  gVent shall allow the clinician to mute the alarm for 60 seconds.
+A requirement about resetting alarms or pausing an alarm after a certain duration?
+# Major Failure Response
+This section addresses gVent response to abnormal situation that go beyond alarms and involve actuation. For instance are there situations where the ventilator should stop running? What happens when there is no oxygen pressure, what happens if the input source of filtered air is too low.  
+Any requirement to add to this section?
+# Reliability
+SLS-0105: gVent shall run with no interruption and no performance degradation for a duration of at least 14 days
+
+## Glossary
+Pressure Controlled Ventilation: A set pressure is delivered for the period of inspiration and the volume achieved is measured and displayed. Ideally PRVC, an adaptive mode where the tidal volume is set, and the lowest possible pressure is delivered to achieve this volume. PCV where the user has to provide the adaptive control to achieve tidal volume is only acceptable if the tidal volume delivered is clearly displayed and the user can set patient specific upper and lower tidal volume alarms to alert to the need to adjust the pressure [1].
+Volume Controlled Ventilation: The user sets a tidal volume and Respiratory Rate. The tidal volume is delivered during the inspiratory period. Acceptable only if additional pressure limiting controls are available, see Inspiratory Pressure section [1].
+Positive End Expiratory Pressure (PEEP): The pressure maintained in the breathing system during expiration[1].
+Respiratory Rate (RR): The number of breathing cycles every minute[1].
+Inspiratory: Expiratory(I:E) ratio: The proportion of each breathing cycle that is spent breathing in compared to breathing out.
+FiO2: inspired oxygen proportion.[1]
+
+
