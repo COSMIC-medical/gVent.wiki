@@ -9,21 +9,23 @@ Find the link in the [meeting minutes](https://docs.google.com/document/d/1I3m-S
 - Application Team meetings occur Fridays 5pm PST.
 
 # Slack channel for communication:
-[COSMIC Slack Channel](https://miro.com/app/board/o9J_ks7EbeI=/)
-Join #project_gravity_ventilator
+- [COSMIC Slack Channel](https://miro.com/app/board/o9J_ks7EbeI=/)
+-> Join #project_gravity_ventilator
 
 # General Google Drive
 https://drive.google.com/drive/u/1/folders/1iphVDwqOe_yBF9of_Anlv7zyla6kBE6G
 
 # CSL Documentation
-[Project Plan](https://docs.google.com/spreadsheets/d/1YsZUbRmYDCPwwIIM6fSxYD-aZ789jp9R2RNUu-nhFHY/edit)
-[Architecture: Levels of Abstraction](https://drive.google.com/drive/u/1/folders/1_f2FeqwQ1NTbHVC95dTC8O7ki8oQBApe)
+- [Project Plan](https://docs.google.com/spreadsheets/d/1YsZUbRmYDCPwwIIM6fSxYD-aZ789jp9R2RNUu-nhFHY/edit)
+- [Architecture: Levels of Abstraction](https://drive.google.com/file/d/1aIh-ru0jhxrOVTDjlhk_ZzPYMDhIzuLn/view?usp=sharing)
 
 ### Super-high-level overview of Architecture
 ```mermaid
 graph TD;
-  a[Platform Specification] --> b[Hardware Level];
-  c[Application Level] --> a;
+ a[APPLICATION LEVEL<br/>ventilator control] --> p; 
+ p[PLATFORM SPECIFICATION<br/>task scheduling management, device control] --> h[HARDWARE ABSTRACTION LAYER<br/>registers control, timers, GPIO, hardware bus];
+ h --> H[HARDWARE<br/>Nucleo-64 STM32F401re]
+  
 ```
 
 # Current BOM
