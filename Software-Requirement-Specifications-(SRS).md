@@ -47,6 +47,13 @@ Document History
 
 
 ## Document History
+
+| Version | Date | Revision Summary |
+| :-- | :-- | :-- |
+| 0.1 | 2020-09-25 | Initial draft |
+| 0.2 | 2020-09-30 | Addition of introductory text |
+| 0.3 | 2020-10-13 | Add input output information according to the “COVID-19 Technical specifications for invasive and non-invasive ventilators“
+
 ## 1 Introduction
 ### 1.1	Purpose
 ### 1.2	Scope
