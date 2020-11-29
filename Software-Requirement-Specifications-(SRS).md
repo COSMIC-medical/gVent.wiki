@@ -2,16 +2,27 @@
 ## Table of Contents
 Document History
 1	Introduction
+
 1.1	Purpose
+
 1.2	Scope
+
 1.3	Background
+
 1.3.1	GVent
+
 1.3.2	SRS
+
 1.3.3	Notation
+
 1.4	Document Structure
+
 2	System Description
+
 3	Requirements
+
 3.1	SRS-0001:  computation of breath cycle duration
+
 3.2	SRS-0002:  computation of circuit pressure
 3.3	SRS-0010: PC timed mode start inspiration
 3.4	SRS-0015: PC timed mode end inspiration
